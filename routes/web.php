@@ -1,16 +1,17 @@
-<?php
+<?php 
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\StudentController;
 
-Route::get('/', function () {
-    return view('home');
-});
 
-Route::get('student-result', function () {
-    return view('student.result.list');
-});
+//CONTROLLER ROUTES
+Route::get('/', [StudentController::class, 'home']);
+Route::get('login', [StudentController::class, 'login']);
+Route::get('student-result', [StudentController::class, 'studentResult'])->name('student.result');
+Route::get('dashboard-student', [StudentController::class, 'dashboard'])->name('dashboard');
 
-Route::get('student', function () {
-    return view('student.dashboard');
-});
+Route::get('index/{name}', [StudentController::class,'index']);
+Route::get('getstudent', [StudentController::class,'getStudent'])
 
+
+?>

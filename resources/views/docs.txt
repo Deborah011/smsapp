@@ -2,3 +2,28 @@
 Route::get('login', function() {
     return view('home');
 });
+
+
+//FUNCTION ROUTES
+Route::get('/', function () {
+    return view('home');
+});
+
+Route::get('student-result', function () {
+    // return view('student.result.list');
+    return redirect(route('noaccess')); /********* */
+})->name('student.result');
+
+//NAMED ROUTING
+Route::get('student', function () {
+    return view('student.dashboard');
+})->name('dashboard');
+
+//Curly braces here is used to REFERENCE to a page's particular element in this case the ID
+Route::get('/payment/{id}/{name}/{payment_ref}', function($id, $name, $payment_ref){
+    return "Student ID: ".$id."<br>"."Student Name: ".$name."<br>"."Payment Reference: ".$payment_ref;
+});
+
+Route::get('noaccess', function(){
+    return view('noaccess');
+});

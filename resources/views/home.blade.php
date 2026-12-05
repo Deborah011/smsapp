@@ -137,9 +137,11 @@
             <h2>Lincoln School</h2>
             <ul>
                 <li><a href="">Home</a></li>
-                <li><a href="">About</a></li>
+                <!-- Linking using a named route -->
+                <li><a href="{{route('dashboard')}}">Dashboard</a></li>
                 <li><a href="">Program</a></li>
                 <li><a href="">Contact</a></li>
+                <li><a href="{{route('student.result')}}">Student Result</a></li>
             </ul>
         </nav>
     </header>
